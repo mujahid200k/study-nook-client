@@ -1,4 +1,6 @@
 "use client";
+import { API_URL } from "@/config";
+
 import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
@@ -13,7 +15,7 @@ export default function RoomDetailsPage() {
   const router = useRouter();
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/rooms/${id}`)
+    fetch(`${API_URL}/api/rooms/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setRoom(data);
@@ -28,7 +30,7 @@ export default function RoomDetailsPage() {
   const handleBooking = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch("http://localhost:5000/api/bookings", {
+      const res = await fetch(`${API_URL}/api/bookings`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ roomId: id, date: bookingDate, timeSlot }),

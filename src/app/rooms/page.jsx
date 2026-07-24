@@ -1,4 +1,5 @@
 "use client";
+import { API_URL } from "@/config";
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -23,7 +24,7 @@ export default function AllRoomsPage() {
     }
 
     // ২. লগইন করা থাকলে ব্যাকএন্ড থেকে রুমের ডেটা ফেচ করা
-    fetch(`http://localhost:5000/api/rooms?search=${search}&amenity=${amenity}`)
+    fetch(`${API_URL}/api/rooms?search=${search}&amenity=${amenity}`)
       .then((res) => res.json())
       .then((data) => {
         setRooms(data);
